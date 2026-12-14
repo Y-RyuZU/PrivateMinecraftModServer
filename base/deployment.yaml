@@ -13,6 +13,7 @@ spec:
       labels:
         app: minecraft-server
     spec:
+      terminationGracePeriodSeconds: 120
       nodeSelector:
         kubernetes.io/hostname: private-minecraft
       containers:
@@ -29,6 +30,8 @@ spec:
           value: "2G"
         - name: USE_AIKAR_FLAGS
           value: "true"
+        - name: STOP_DURATION
+          value: "90"
         ports:
         - containerPort: 25565
           name: minecraft
